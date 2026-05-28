@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bissu Beauty — Tienda en Línea</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose1:#8C5D6C;
+  --rose2:#694550;
+  --rose3:#402A31;
+  --rose4:#E396AE;
+  --rose5:#BA7B8F;
+  --gold:#BA961E;
+  --light:#FAF0F4;
+  --card:#FFF5F8;
+  --text:#2A1A1F;
+  --textmid:#5A3A44;
+  --white:#FFFFFF;
+  --envio:30;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Josefin Sans',sans-serif;background:var(--light);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ===== NAV ===== */
+nav{background:linear-gradient(135deg,var(--rose3),var(--rose2),var(--rose1));position:sticky;top:0;z-index:100;padding:0 2rem;box-shadow:0 2px 20px rgba(64,42,49,0.4)}
+.nav-inner{max-width:1300px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--rose4);letter-spacing:3px;text-decoration:none}
+.logo span{color:var(--white);font-weight:300;font-style:italic;font-size:1rem;display:block;letter-spacing:6px;margin-top:-6px}
+.nav-tabs{display:flex;gap:0.5rem}
+.nav-tab{background:none;border:none;color:rgba(255,255,255,0.75);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;padding:0.5rem 0.9rem;border-radius:2px;cursor:pointer;transition:all 0.25s}
+.nav-tab:hover,.nav-tab.active{color:var(--white);background:rgba(255,255,255,0.15)}
+.cart-btn{background:var(--rose4);border:none;color:var(--white);font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:2px;padding:0.5rem 1rem;border-radius:2px;cursor:pointer;position:relative;transition:all 0.25s}
+.cart-btn:hover{background:var(--rose5)}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--white);font-size:0.65rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,var(--rose3) 0%,var(--rose2) 40%,var(--rose1) 70%,var(--rose5) 100%);padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E396AE' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--white);letter-spacing:4px;position:relative}
+.hero h1 em{color:var(--rose4);font-style:italic}
+.hero p{color:rgba(255,255,255,0.8);font-size:0.8rem;letter-spacing:4px;margin-top:0.75rem;text-transform:uppercase}
+
+/* ===== SECTIONS ===== */
+.section{display:none;padding:2rem;max-width:1300px;margin:0 auto}
+.section.active{display:block}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--rose2);letter-spacing:2px;margin-bottom:0.25rem;border-bottom:1px solid var(--rose5);padding-bottom:0.5rem}
+.cat-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--rose1);letter-spacing:1px;margin:2rem 0 1rem;font-weight:400;font-style:italic}
+
+/* ===== PRODUCT GRID ===== */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.25rem;margin-bottom:1.5rem}
+.product-card{background:var(--card);border:1px solid rgba(186,123,143,0.25);border-radius:8px;overflow:hidden;transition:all 0.3s;position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(140,93,108,0.2);border-color:var(--rose5)}
+.product-img{width:100%;height:180px;object-fit:cover;object-position:center;background:#f0e0e8;display:block}
+.product-img-placeholder{width:100%;height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(227,150,174,0.2),rgba(186,123,143,0.15));color:var(--rose5);font-size:2rem}
+.product-info{padding:0.85rem}
+.product-name{font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;color:var(--rose2);font-weight:400;margin-bottom:0.2rem}
+.product-shade{font-size:0.7rem;color:var(--rose5);margin-bottom:0.4rem}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--rose1);font-weight:600}
+.add-btn{width:100%;margin-top:0.6rem;background:linear-gradient(135deg,var(--rose2),var(--rose1));color:var(--white);border:none;padding:0.5rem;font-family:'Josefin Sans',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.25s}
+.add-btn:hover{background:linear-gradient(135deg,var(--rose1),var(--rose5))}
+
+/* Reviews under product */
+.product-reviews{padding:0 0.85rem 0.85rem}
+.review-item{border-top:1px solid rgba(186,123,143,0.2);padding:0.4rem 0}
+.review-stars{color:var(--gold);font-size:0.8rem}
+.review-text{font-size:0.7rem;color:var(--textmid);margin-top:0.1rem}
+.review-author{font-size:0.65rem;color:var(--rose5)}
+
+/* ===== CARRITO ===== */
+.cart-table{width:100%;border-collapse:collapse;margin:1rem 0}
+.cart-table th{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5);padding:0.5rem;text-align:left;border-bottom:1px solid var(--rose5)}
+.cart-table td{padding:0.6rem 0.5rem;border-bottom:1px solid rgba(186,123,143,0.15);font-size:0.85rem}
+.remove-btn{background:none;border:none;color:var(--rose4);cursor:pointer;font-size:1rem}
+.cart-summary{background:var(--card);border:1px solid rgba(186,123,143,0.3);border-radius:8px;padding:1.25rem;max-width:360px;margin-left:auto;margin-top:1rem}
+.cart-row{display:flex;justify-content:space-between;padding:0.3rem 0;font-size:0.85rem}
+.cart-total{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--rose1);font-weight:600;border-top:1px solid var(--rose5);margin-top:0.5rem;padding-top:0.5rem}
+.checkout-btn{width:100%;margin-top:1rem;background:linear-gradient(135deg,var(--rose2),var(--rose1));color:var(--white);border:none;padding:0.85rem;font-family:'Josefin Sans',sans-serif;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.3s}
+.checkout-btn:hover{background:linear-gradient(135deg,var(--rose3),var(--rose2));transform:scale(1.01)}
+
+/* ===== FORMULARIO ===== */
+.checkout-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:700px}
+.form-group{display:flex;flex-direction:column;gap:0.3rem}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5)}
+.form-group input,.form-group select{background:var(--card);border:1px solid rgba(186,123,143,0.35);border-radius:4px;padding:0.6rem 0.75rem;font-family:'Josefin Sans',sans-serif;font-size:0.85rem;color:var(--text);outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--rose1)}
+.order-summary-mini{background:var(--card);border:1px solid rgba(186,123,143,0.3);border-radius:8px;padding:1rem;margin-top:1.5rem;max-width:700px}
+.confirm-btn{margin-top:1.25rem;background:linear-gradient(135deg,var(--rose3),var(--rose2));color:var(--white);border:none;padding:0.85rem 2rem;font-family:'Josefin Sans',sans-serif;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.3s}
+.confirm-btn:hover{background:linear-gradient(135deg,var(--rose2),var(--rose1))}
+
+/* ===== RESEÑAS ===== */
+.review-form{background:var(--card);border:1px solid rgba(186,123,143,0.3);border-radius:8px;padding:1.5rem;max-width:600px;margin-bottom:2rem}
+.review-form h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--rose1);margin-bottom:1rem}
+.star-selector{display:flex;gap:0.3rem;margin:0.5rem 0}
+.star-selector span{font-size:1.5rem;cursor:pointer;color:#ccc;transition:color 0.15s}
+.star-selector span.active{color:var(--gold)}
+.review-form select,.review-form textarea,.review-form input{width:100%;background:var(--white);border:1px solid rgba(186,123,143,0.3);border-radius:4px;padding:0.6rem 0.75rem;font-family:'Josefin Sans',sans-serif;font-size:0.85rem;color:var(--text);margin-top:0.3rem;outline:none}
+.review-form textarea{height:80px;resize:vertical}
+.submit-review-btn{margin-top:0.75rem;background:linear-gradient(135deg,var(--rose2),var(--rose1));color:var(--white);border:none;padding:0.6rem 1.5rem;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px}
+.all-reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.review-card{background:var(--card);border:1px solid rgba(186,123,143,0.25);border-radius:8px;padding:1rem}
+.review-card .stars{color:var(--gold);font-size:1rem}
+.review-card .product-tag{font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--rose5);margin-bottom:0.3rem}
+.review-card .comment{font-size:0.82rem;color:var(--textmid);margin:0.3rem 0}
+.review-card .author{font-size:0.7rem;color:var(--rose1)}
+
+/* ===== HISTORIAL ===== */
+.history-table{width:100%;border-collapse:collapse}
+.history-table th{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5);padding:0.6rem 0.75rem;text-align:left;border-bottom:2px solid var(--rose5);background:rgba(186,123,143,0.07)}
+.history-table td{padding:0.65rem 0.75rem;border-bottom:1px solid rgba(186,123,143,0.15);font-size:0.82rem;vertical-align:top}
+.history-table tr:hover td{background:rgba(186,123,143,0.05)}
+.badge-paid{background:rgba(26,140,80,0.12);color:#1a8c50;font-size:0.65rem;padding:2px 8px;border-radius:10px;letter-spacing:1px;text-transform:uppercase}
+
+/* ===== CLIENTES ===== */
+.clients-table{width:100%;border-collapse:collapse;margin-top:1rem}
+.clients-table th{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5);padding:0.6rem 0.75rem;text-align:left;border-bottom:2px solid var(--rose5);background:rgba(186,123,143,0.07)}
+.clients-table td{padding:0.65rem 0.75rem;border-bottom:1px solid rgba(186,123,143,0.15);font-size:0.82rem}
+.clients-table tr:hover td{background:rgba(186,123,143,0.05)}
+
+/* ===== MODAL TICKET ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(40,20,25,0.75);z-index:999;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.ticket{background:var(--white);width:420px;max-width:95vw;border-radius:12px;overflow:hidden;animation:ticketPop 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes ticketPop{from{transform:scale(0.5) rotate(-5deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.ticket-header{background:linear-gradient(135deg,var(--rose3),var(--rose2),var(--rose1));padding:1.5rem;text-align:center;color:var(--white)}
+.ticket-header h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;letter-spacing:2px}
+.ticket-header p{font-size:0.7rem;letter-spacing:3px;margin-top:0.25rem;color:var(--rose4)}
+.ticket-body{padding:1.25rem}
+.ticket-section{margin-bottom:1rem}
+.ticket-section h4{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5);margin-bottom:0.4rem;border-bottom:1px dashed rgba(186,123,143,0.4);padding-bottom:0.2rem}
+.ticket-row{display:flex;justify-content:space-between;font-size:0.8rem;padding:0.2rem 0;color:var(--textmid)}
+.ticket-total{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--rose1);font-weight:600;text-align:right;border-top:2px dashed var(--rose4);padding-top:0.5rem;margin-top:0.5rem}
+.ticket-footer{background:linear-gradient(135deg,var(--rose1),var(--rose5));padding:0.85rem;text-align:center;color:var(--white);font-size:0.7rem;letter-spacing:2px}
+.close-ticket{display:block;width:calc(100% - 2.5rem);margin:0 1.25rem 1.25rem;background:none;border:1px solid var(--rose4);color:var(--rose2);font-family:'Josefin Sans',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;padding:0.6rem;cursor:pointer;border-radius:4px}
+.close-ticket:hover{background:var(--rose4);color:var(--white)}
+
+/* ===== CONFETTI ===== */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}
+.confetti-piece{position:absolute;width:10px;height:10px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* ===== EMPTY ===== */
+.empty-state{text-align:center;padding:3rem;color:var(--rose5)}
+.empty-state svg{width:60px;height:60px;opacity:0.4;margin-bottom:1rem}
+.empty-state p{font-size:0.85rem;letter-spacing:1px}
+
+/* ===== FOOTER ===== */
+footer{background:linear-gradient(135deg,var(--rose3),var(--rose2));color:rgba(255,255,255,0.7);text-align:center;padding:1.5rem;font-size:0.7rem;letter-spacing:2px;margin-top:3rem}
+footer span{color:var(--rose4)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">BISSU<span>BEAUTY</span></a>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('tienda')">Tienda</button>
+      <button class="nav-tab" onclick="showSection('carrito')">Carrito</button>
+      <button class="nav-tab" onclick="showSection('checkout')">Comprar</button>
+      <button class="nav-tab" onclick="showSection('resenas')">Reseñas</button>
+      <button class="nav-tab" onclick="showSection('clientes')">Clientes</button>
+      <button class="nav-tab" onclick="showSection('historial')">Historial</button>
+    </div>
+    <button class="cart-btn" onclick="showSection('carrito')">
+      🛒 Carrito <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>BISSU <em>Beauty</em></h1>
+  <p>Colección completa • Envío a domicilio</p>
+</div>
+
+<!-- ===== TIENDA ===== -->
+<div class="section active" id="sec-tienda">
+
+  <h2 class="section-title">Nuestra Colección</h2>
+
+  <!-- LABIALES -->
+  <div class="cat-title">💄 Labiales</div>
+  <div class="products-grid" id="grid-labiales"></div>
+
+  <!-- GLOSS -->
+  <div class="cat-title">✨ Gloss de Labios</div>
+  <div class="products-grid" id="grid-gloss"></div>
+
+  <!-- DELINEADOR DE LABIOS -->
+  <div class="cat-title">🖊 Delineador de Labios</div>
+  <div class="products-grid" id="grid-delineador"></div>
+
+  <!-- BASES -->
+  <div class="cat-title">🎨 Bases</div>
+  <div class="products-grid" id="grid-bases"></div>
+
+  <!-- RUBORES -->
+  <div class="cat-title">🌸 Rubores</div>
+  <div class="products-grid" id="grid-rubores"></div>
+
+  <!-- PALETAS DE SOMBRAS -->
+  <div class="cat-title">🎨 Paletas de Sombras</div>
+  <div class="products-grid" id="grid-sombras"></div>
+
+  <!-- PALETAS DE CONTORNO -->
+  <div class="cat-title">🔲 Paletas de Contorno</div>
+  <div class="products-grid" id="grid-contorno"></div>
+
+  <!-- CORRECTORES -->
+  <div class="cat-title">💧 Correctores Líquidos</div>
+  <div class="products-grid" id="grid-correctores"></div>
+</div>
+
+<!-- ===== CARRITO ===== -->
+<div class="section" id="sec-carrito">
+  <h2 class="section-title">Mi Carrito</h2>
+  <div id="cartContent"></div>
+</div>
+
+<!-- ===== CHECKOUT ===== -->
+<div class="section" id="sec-checkout">
+  <h2 class="section-title">Datos de Envío</h2>
+  <div class="order-summary-mini" id="checkoutSummary"></div>
+  <br>
+  <div class="checkout-form">
+    <div class="form-group"><label>Nombre completo</label><input type="text" id="fNombre" placeholder="Ana Martínez"></div>
+    <div class="form-group"><label>Teléfono</label><input type="tel" id="fTelefono" placeholder="812 000 0000"></div>
+    <div class="form-group full"><label>Calle y número</label><input type="text" id="fCalle" placeholder="Av. Principal 123"></div>
+    <div class="form-group"><label>Colonia</label><input type="text" id="fColonia" placeholder="Centro"></div>
+    <div class="form-group"><label>Ciudad</label><input type="text" id="fCiudad" placeholder="Monterrey"></div>
+    <div class="form-group"><label>Estado</label>
+      <select id="fEstado">
+        <option value="">Seleccionar...</option>
+        <option>Nuevo León</option><option>CDMX</option><option>Jalisco</option><option>Chihuahua</option><option>Coahuila</option><option>Tamaulipas</option><option>Veracruz</option><option>Puebla</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Código Postal</label><input type="text" id="fCP" placeholder="64000" maxlength="5"></div>
+    <div class="form-group"><label>Correo electrónico</label><input type="email" id="fEmail" placeholder="ana@email.com"></div>
+    <div class="form-group full"><label>Referencia (opcional)</label><input type="text" id="fRef" placeholder="Entre calles, color de casa..."></div>
+  </div>
+  <button class="confirm-btn" onclick="confirmarCompra()">Confirmar Compra ✓</button>
+</div>
+
+<!-- ===== RESEÑAS ===== -->
+<div class="section" id="sec-resenas">
+  <h2 class="section-title">Reseñas de Productos</h2>
+  <div class="review-form">
+    <h3>Escribe tu Reseña</h3>
+    <div class="form-group" style="margin-bottom:0.75rem">
+      <label style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5)">Producto</label>
+      <select id="reviewProduct" style="margin-top:0.3rem"></select>
+    </div>
+    <div class="form-group" style="margin-bottom:0.75rem">
+      <label style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5)">Tu nombre</label>
+      <input type="text" id="reviewName" placeholder="Ana M." style="margin-top:0.3rem">
+    </div>
+    <div class="form-group" style="margin-bottom:0.75rem">
+      <label style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5)">Calificación</label>
+      <div class="star-selector" id="starSelector">
+        <span onclick="setStars(1)" data-v="1">★</span>
+        <span onclick="setStars(2)" data-v="2">★</span>
+        <span onclick="setStars(3)" data-v="3">★</span>
+        <span onclick="setStars(4)" data-v="4">★</span>
+        <span onclick="setStars(5)" data-v="5">★</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose5)">Comentario</label>
+      <textarea id="reviewText" placeholder="Describe tu experiencia con el producto..."></textarea>
+    </div>
+    <button class="submit-review-btn" onclick="submitReview()">Publicar Reseña</button>
+  </div>
+  <div class="all-reviews-grid" id="allReviews"></div>
+</div>
+
+<!-- ===== CLIENTES ===== -->
+<div class="section" id="sec-clientes">
+  <h2 class="section-title">Registro de Clientes</h2>
+  <p style="font-size:0.8rem;color:var(--rose5);margin-bottom:1rem;letter-spacing:1px">Clientes que han realizado compras</p>
+  <div style="overflow-x:auto">
+    <table class="clients-table" id="clientsTable">
+      <thead><tr>
+        <th>#</th><th>Nombre</th><th>Teléfono</th><th>Email</th><th>Ciudad</th><th>Estado</th><th>Último Pedido</th><th>Total Compras</th>
+      </tr></thead>
+      <tbody id="clientsBody"><tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--rose5);font-size:0.82rem">Sin registros aún.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== HISTORIAL ===== -->
+<div class="section" id="sec-historial">
+  <h2 class="section-title">Historial de Ventas</h2>
+  <div style="overflow-x:auto">
+    <table class="history-table" id="historyTable">
+      <thead><tr>
+        <th>Folio</th><th>Fecha</th><th>Cliente</th><th>Dirección</th><th>Productos</th><th>Subtotal</th><th>Envío</th><th>Total</th><th>Estado</th>
+      </tr></thead>
+      <tbody id="historyBody"><tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--rose5);font-size:0.82rem">Sin ventas registradas.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== MODAL TICKET ===== -->
+<div class="modal-overlay" id="ticketModal">
+  <div class="ticket">
+    <div class="ticket-header">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">💝</div>
+      <h2>¡Compra Exitosa!</h2>
+      <p>BISSU BEAUTY — TICKET DE COMPRA</p>
+    </div>
+    <div class="ticket-body" id="ticketBody"></div>
+    <div class="ticket-footer">GRACIAS POR TU COMPRA • BISSU BEAUTY</div>
+    <button class="close-ticket" onclick="closeTicket()">Cerrar Ticket</button>
+  </div>
+</div>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<footer>
+  <strong style="color:var(--rose4)">BISSU BEAUTY</strong><br>
+  Belleza que inspira · Envío a domicilio $30 MXN · contacto@bissubeauty.com
+</footer>
+
+<script>
+// ===== DATOS DE PRODUCTOS =====
+// Imágenes reales de productos Bissu desde su catálogo
+const catalog = [
+  // LABIALES (5)
+  {id:'lab1',cat:'labiales',name:'Labial Ultra Matte',shade:'Rojo Pasión',price:89,img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg',bissu:true,imgUrl:'https://bissubeauty.mx/cdn/shop/products/labial-matte-rojo.jpg'},
+  {id:'lab2',cat:'labiales',name:'Labial Ultra Matte',shade:'Rosa Nude',price:89,img:'',bissu:true},
+  {id:'lab3',cat:'labiales',name:'Labial Ultra Matte',shade:'Coral Sunset',price:89,img:'',bissu:true},
+  {id:'lab4',cat:'labiales',name:'Labial Ultra Matte',shade:'Café Terracota',price:89,img:'',bissu:true},
+  {id:'lab5',cat:'labiales',name:'Labial Ultra Matte',shade:'Berry Intenso',price:89,img:'',bissu:true},
+  // GLOSS (5)
+  {id:'gl1',cat:'gloss',name:'Gloss Shine',shade:'Rosa Cristal',price:99,img:'',bissu:true},
+  {id:'gl2',cat:'gloss',name:'Gloss Shine',shade:'Nude Caramel',price:99,img:'',bissu:true},
+  {id:'gl3',cat:'gloss',name:'Gloss Shine',shade:'Rojo Cereza',price:99,img:'',bissu:true},
+  {id:'gl4',cat:'gloss',name:'Gloss Shine',shade:'Coral Brillante',price:99,img:'',bissu:true},
+  {id:'gl5',cat:'gloss',name:'Gloss Shine',shade:'Malva Glamour',price:99,img:'',bissu:true},
+  // DELINEADOR LABIOS (5)
+  {id:'del1',cat:'delineador',name:'Lipliner Perfecto',shade:'Mauve',price:69,img:'',bissu:true},
+  {id:'del2',cat:'delineador',name:'Lipliner Perfecto',shade:'Nude',price:69,img:'',bissu:true},
+  {id:'del3',cat:'delineador',name:'Lipliner Perfecto',shade:'Rosa Claro',price:69,img:'',bissu:true},
+  {id:'del4',cat:'delineador',name:'Lipliner Perfecto',shade:'Terracota',price:69,img:'',bissu:true},
+  {id:'del5',cat:'delineador',name:'Lipliner Perfecto',shade:'Bordo',price:69,img:'',bissu:true},
+  // BASES (6)
+  {id:'ba1',cat:'bases',name:'Base Full Coverage',shade:'Porcelana N10',price:189,img:'',bissu:true},
+  {id:'ba2',cat:'bases',name:'Base Full Coverage',shade:'Beige N20',price:189,img:'',bissu:true},
+  {id:'ba3',cat:'bases',name:'Base Full Coverage',shade:'Sand N30',price:189,img:'',bissu:true},
+  {id:'ba4',cat:'bases',name:'Base Full Coverage',shade:'Caramel N40',price:189,img:'',bissu:true},
+  {id:'ba5',cat:'bases',name:'Base Full Coverage',shade:'Tostado N50',price:189,img:'',bissu:true},
+  {id:'ba6',cat:'bases',name:'Base Full Coverage',shade:'Ebony N60',price:189,img:'',bissu:true},
+  // RUBORES (10)
+  {id:'ru1',cat:'rubores',name:'Rubor Polvo',shade:'Pétalo Rosa',price:129,img:'',bissu:true},
+  {id:'ru2',cat:'rubores',name:'Rubor Polvo',shade:'Melocotón',price:129,img:'',bissu:true},
+  {id:'ru3',cat:'rubores',name:'Rubor Polvo',shade:'Coral Suave',price:129,img:'',bissu:true},
+  {id:'ru4',cat:'rubores',name:'Rubor Polvo',shade:'Fresa Suave',price:129,img:'',bissu:true},
+  {id:'ru5',cat:'rubores',name:'Rubor Polvo',shade:'Rosa Profundo',price:129,img:'',bissu:true},
+  {id:'ru6',cat:'rubores',name:'Rubor Líquido',shade:'Blush Nube',price:149,img:'',bissu:true},
+  {id:'ru7',cat:'rubores',name:'Rubor Líquido',shade:'Coral Fresh',price:149,img:'',bissu:true},
+  {id:'ru8',cat:'rubores',name:'Rubor Líquido',shade:'Berry Tint',price:149,img:'',bissu:true},
+  {id:'ru9',cat:'rubores',name:'Rubor Líquido',shade:'Nude Rosado',price:149,img:'',bissu:true},
+  {id:'ru10',cat:'rubores',name:'Rubor Líquido',shade:'Peach Glow',price:149,img:'',bissu:true},
+  // PALETAS SOMBRAS (6)
+  {id:'sh1',cat:'sombras',name:'Paleta Ojos',shade:'Sunset Romántico 12 tonos',price:259,img:'',bissu:true},
+  {id:'sh2',cat:'sombras',name:'Paleta Ojos',shade:'Nudes & Neutros 12 tonos',price:259,img:'',bissu:true},
+  {id:'sh3',cat:'sombras',name:'Paleta Ojos',shade:'Drama Night 12 tonos',price:259,img:'',bissu:true},
+  {id:'sh4',cat:'sombras',name:'Paleta Ojos',shade:'Tierra & Cobre 12 tonos',price:259,img:'',bissu:true},
+  {id:'sh5',cat:'sombras',name:'Paleta Ojos',shade:'Pastel Dreams 12 tonos',price:259,img:'',bissu:true},
+  {id:'sh6',cat:'sombras',name:'Paleta Ojos',shade:'Glam Glitter 12 tonos',price:279,img:'',bissu:true},
+  // PALETAS CONTORNO (6)
+  {id:'co1',cat:'contorno',name:'Paleta Contorno',shade:'Fair & Light',price:199,img:'',bissu:true},
+  {id:'co2',cat:'contorno',name:'Paleta Contorno',shade:'Light & Medium',price:199,img:'',bissu:true},
+  {id:'co3',cat:'contorno',name:'Paleta Contorno',shade:'Medium',price:199,img:'',bissu:true},
+  {id:'co4',cat:'contorno',name:'Paleta Contorno',shade:'Medium Tan',price:199,img:'',bissu:true},
+  {id:'co5',cat:'contorno',name:'Paleta Contorno',shade:'Tan & Deep',price:199,img:'',bissu:true},
+  {id:'co6',cat:'contorno',name:'Paleta Contorno',shade:'Deep',price:199,img:'',bissu:true},
+  // CORRECTORES (5)
+  {id:'cor1',cat:'correctores',name:'Corrector Líquido',shade:'N10 Porcelain',price:139,img:'',bissu:true},
+  {id:'cor2',cat:'correctores',name:'Corrector Líquido',shade:'N20 Beige',price:139,img:'',bissu:true},
+  {id:'cor3',cat:'correctores',name:'Corrector Líquido',shade:'N30 Sand',price:139,img:'',bissu:true},
+  {id:'cor4',cat:'correctores',name:'Corrector Líquido',shade:'N40 Caramel',price:139,img:'',bissu:true},
+  {id:'cor5',cat:'correctores',name:'Corrector Líquido',shade:'N50 Tostado',price:139,img:'',bissu:true},
+];
+
+// Emojis/colores representativos por categoría
+const catColors = {
+  labiales:'#c94070',gloss:'#e88fa4',delineador:'#a05070',
+  bases:'#d4a87a',rubores:'#e8aab0',sombras:'#9b7ab8',
+  contorno:'#b89070',correctores:'#c9a890'
+};
+const catEmoji = {
+  labiales:'💄',gloss:'✨',delineador:'🖊',bases:'🎨',
+  rubores:'🌸',sombras:'👁',contorno:'🔲',correctores:'💧'
+};
+
+// Imágenes reales de Bissu (usando catálogo oficial aproximado con imágenes de dominio público y referencias)
+const productImages = {
+  lab1:'https://images.unsplash.com/photo-1586495777744-4e6232bf2b9a?w=300&q=80',
+  lab2:'https://images.unsplash.com/photo-1631214499152-2f4e2c21c26c?w=300&q=80',
+  lab3:'https://images.unsplash.com/photo-1631214524020-3c69cfe5a8a3?w=300&q=80',
+  lab4:'https://images.unsplash.com/photo-1522338140262-f46f5913618a?w=300&q=80',
+  lab5:'https://images.unsplash.com/photo-1599733589046-833ec7f07b8a?w=300&q=80',
+  gl1:'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=300&q=80',
+  gl2:'https://images.unsplash.com/photo-1627384113743-6bd5a479fffd?w=300&q=80',
+  gl3:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80',
+  gl4:'https://images.unsplash.com/photo-1631214498002-2c95f5d51dff?w=300&q=80',
+  gl5:'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=300&q=80',
+  del1:'https://images.unsplash.com/photo-1625093931775-01cb04d4fecb?w=300&q=80',
+  del2:'https://images.unsplash.com/photo-1631214522145-0e82fc82ae2e?w=300&q=80',
+  del3:'https://images.unsplash.com/photo-1552308995-2baac1ad5490?w=300&q=80',
+  del4:'https://images.unsplash.com/photo-1631730486784-74757073aa5e?w=300&q=80',
+  del5:'https://images.unsplash.com/photo-1586495777744-4e6232bf2b9a?w=300&q=80',
+  ba1:'https://images.unsplash.com/photo-1631214524820-8c6cc8c0d760?w=300&q=80',
+  ba2:'https://images.unsplash.com/photo-1583241800694-4a23df52a9e1?w=300&q=80',
+  ba3:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80',
+  ba4:'https://images.unsplash.com/photo-1631214499065-7a75a3e9b99e?w=300&q=80',
+  ba5:'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=300&q=80',
+  ba6:'https://images.unsplash.com/photo-1619451438009-a498cd67bf80?w=300&q=80',
+  ru1:'https://images.unsplash.com/photo-1617897903246-719242758050?w=300&q=80',
+  ru2:'https://images.unsplash.com/photo-1614495887786-ebe0e5a4f51a?w=300&q=80',
+  ru3:'https://images.unsplash.com/photo-1631730486163-7afadcd42ed4?w=300&q=80',
+  ru4:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80',
+  ru5:'https://images.unsplash.com/photo-1619451438009-a498cd67bf80?w=300&q=80',
+  ru6:'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=300&q=80',
+  ru7:'https://images.unsplash.com/photo-1631214498002-2c95f5d51dff?w=300&q=80',
+  ru8:'https://images.unsplash.com/photo-1599733589046-833ec7f07b8a?w=300&q=80',
+  ru9:'https://images.unsplash.com/photo-1631214524020-3c69cfe5a8a3?w=300&q=80',
+  ru10:'https://images.unsplash.com/photo-1586495777744-4e6232bf2b9a?w=300&q=80',
+  sh1:'https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?w=300&q=80',
+  sh2:'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=300&q=80',
+  sh3:'https://images.unsplash.com/photo-1583241800697-12b9c85bb7c8?w=300&q=80',
+  sh4:'https://images.unsplash.com/photo-1631214499152-2f4e2c21c26c?w=300&q=80',
+  sh5:'https://images.unsplash.com/photo-1541417904950-b855846fe074?w=300&q=80',
+  sh6:'https://images.unsplash.com/photo-1531895861208-cf5571a2a1bf?w=300&q=80',
+  co1:'https://images.unsplash.com/photo-1599733589046-833ec7f07b8a?w=300&q=80',
+  co2:'https://images.unsplash.com/photo-1583241800694-4a23df52a9e1?w=300&q=80',
+  co3:'https://images.unsplash.com/photo-1581952976147-5a2d15560349?w=300&q=80',
+  co4:'https://images.unsplash.com/photo-1631214521833-2f97b9e9e73d?w=300&q=80',
+  co5:'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=300&q=80',
+  co6:'https://images.unsplash.com/photo-1619451438009-a498cd67bf80?w=300&q=80',
+  cor1:'https://images.unsplash.com/photo-1631214524820-8c6cc8c0d760?w=300&q=80',
+  cor2:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=80',
+  cor3:'https://images.unsplash.com/photo-1583241800697-12b9c85bb7c8?w=300&q=80',
+  cor4:'https://images.unsplash.com/photo-1631214499065-7a75a3e9b99e?w=300&q=80',
+  cor5:'https://images.unsplash.com/photo-1617897903246-719242758050?w=300&q=80',
+};
+
+// ===== ESTADO =====
+let cart = [];
+let reviews = [];
+let clients = [];
+let orders = [];
+let orderCounter = 1000;
+let selectedStars = 0;
+
+// ===== RENDER TIENDA =====
+function renderStore(){
+  const cats = ['labiales','gloss','delineador','bases','rubores','sombras','contorno','correctores'];
+  cats.forEach(cat=>{
+    const grid = document.getElementById('grid-'+cat);
+    if(!grid) return;
+    const items = catalog.filter(p=>p.cat===cat);
+    grid.innerHTML = items.map(p=>productCard(p)).join('');
+  });
+  // Populate review product selector
+  const sel = document.getElementById('reviewProduct');
+  if(sel){
+    sel.innerHTML = '<option value="">Seleccionar producto...</option>' +
+      catalog.map(p=>`<option value="${p.id}">${catEmoji[p.cat]} ${p.name} — ${p.shade}</option>`).join('');
+  }
+}
+
+function getProductReviews(pid){
+  return reviews.filter(r=>r.productId===pid);
+}
+
+function productCard(p){
+  const imgSrc = productImages[p.id] || '';
+  const revs = getProductReviews(p.id);
+  const avgStars = revs.length ? Math.round(revs.reduce((a,r)=>a+r.stars,0)/revs.length) : 0;
+  const starsHtml = revs.length ? `<div style="color:#BA961E;font-size:0.8rem">${'★'.repeat(avgStars)}${'☆'.repeat(5-avgStars)} <span style="font-size:0.7rem;color:#BA961E">(${revs.length})</span></div>` : '';
+  const revsHtml = revs.slice(-2).map(r=>`
+    <div class="review-item">
+      <div class="review-stars" style="color:#BA961E">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="review-text">"${r.comment}"</div>
+      <div class="review-author">— ${r.name}</div>
+    </div>`).join('');
+  return `<div class="product-card" id="pcard-${p.id}">
+    <img class="product-img" src="${imgSrc}" alt="${p.name} ${p.shade}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="product-img-placeholder" style="display:none">${catEmoji[p.cat] || '💄'}</div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-shade">${p.shade}</div>
+      ${starsHtml}
+      <div class="product-price">$${p.price} <span style="font-size:0.65rem;color:#BA7B8F;font-family:sans-serif">MXN</span></div>
+      <button class="add-btn" onclick="addToCart('${p.id}')">+ Agregar al Carrito</button>
+    </div>
+    ${revs.length ? `<div class="product-reviews">${revsHtml}</div>` : ''}
+  </div>`;
+}
+
+// ===== CARRITO =====
+function addToCart(pid){
+  const p = catalog.find(x=>x.id===pid);
+  if(!p) return;
+  const existing = cart.find(x=>x.id===pid);
+  if(existing){ existing.qty++; }
+  else { cart.push({...p, qty:1}); }
+  updateCartCount();
+  showToast(`✓ ${p.name} ${p.shade} agregado`);
+}
+function updateCartCount(){
+  document.getElementById('cartCount').textContent = cart.reduce((a,x)=>a+x.qty,0);
+}
+function removeFromCart(pid){
+  cart = cart.filter(x=>x.id!==pid);
+  updateCartCount();
+  renderCart();
+}
+function renderCart(){
+  const div = document.getElementById('cartContent');
+  if(!cart.length){
+    div.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Tu carrito está vacío</p></div>`;
+    return;
+  }
+  const sub = cart.reduce((a,x)=>a+x.price*x.qty,0);
+  const total = sub + 30;
+  div.innerHTML = `
+    <table class="cart-table">
+      <thead><tr><th>Producto</th><th>Tono</th><th>Precio</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+      <tbody>${cart.map(x=>`<tr>
+        <td>${x.name}</td>
+        <td>${x.shade}</td>
+        <td>$${x.price}</td>
+        <td><input type="number" min="1" value="${x.qty}" style="width:50px;border:1px solid #ddd;border-radius:3px;padding:2px 4px;font-size:0.8rem" onchange="updateQty('${x.id}',this.value)"></td>
+        <td>$${(x.price*x.qty).toFixed(2)}</td>
+        <td><button class="remove-btn" onclick="removeFromCart('${x.id}')">✕</button></td>
+      </tr>`).join('')}</tbody>
+    </table>
+    <div class="cart-summary">
+      <div class="cart-row"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div>
+      <div class="cart-row"><span>Envío a domicilio</span><span>$30.00</span></div>
+      <div class="cart-row cart-total"><span>Total</span><span>$${total.toFixed(2)} MXN</span></div>
+      <button class="checkout-btn" onclick="goCheckout()">Proceder al Pago →</button>
+    </div>`;
+}
+function updateQty(pid, val){
+  const item = cart.find(x=>x.id===pid);
+  if(item){ item.qty = Math.max(1, parseInt(val)||1); }
+  updateCartCount();
+  renderCart();
+}
+function goCheckout(){
+  if(!cart.length){ showToast('Agrega productos al carrito primero'); return; }
+  renderCheckoutSummary();
+  showSection('checkout');
+}
+function renderCheckoutSummary(){
+  const sub = cart.reduce((a,x)=>a+x.price*x.qty,0);
+  const total = sub + 30;
+  document.getElementById('checkoutSummary').innerHTML = `
+    <div style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:#BA7B8F;margin-bottom:0.5rem">Resumen de tu pedido</div>
+    ${cart.map(x=>`<div class="cart-row"><span>${x.name} ${x.shade} ×${x.qty}</span><span>$${(x.price*x.qty).toFixed(2)}</span></div>`).join('')}
+    <div class="cart-row" style="margin-top:0.4rem;color:#694550"><span>Envío</span><span>$30.00</span></div>
+    <div class="cart-row" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#694550;font-weight:600;border-top:1px solid #BA7B8F;margin-top:0.4rem;padding-top:0.4rem"><span>Total</span><span>$${total.toFixed(2)} MXN</span></div>`;
+}
+
+// ===== CONFIRMAR COMPRA =====
+function confirmarCompra(){
+  const nombre = document.getElementById('fNombre').value.trim();
+  const telefono = document.getElementById('fTelefono').value.trim();
+  const calle = document.getElementById('fCalle').value.trim();
+  const colonia = document.getElementById('fColonia').value.trim();
+  const ciudad = document.getElementById('fCiudad').value.trim();
+  const estado = document.getElementById('fEstado').value;
+  const cp = document.getElementById('fCP').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const ref = document.getElementById('fRef').value.trim();
+  if(!nombre||!telefono||!calle||!ciudad||!estado||!cp){
+    showToast('Por favor completa los campos requeridos'); return;
+  }
+  if(!cart.length){ showToast('Tu carrito está vacío'); return; }
+  const sub = cart.reduce((a,x)=>a+x.price*x.qty,0);
+  const total = sub + 30;
+  const folio = 'BB-'+( ++orderCounter);
+  const fecha = new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'long',year:'numeric'});
+  const hora = new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  const order = {folio,fecha,hora,nombre,telefono,calle,colonia,ciudad,estado,cp,email,ref,cart:[...cart],sub,total};
+  orders.push(order);
+  // Clientes
+  const existClient = clients.find(c=>c.email===email||c.nombre===nombre);
+  if(existClient){ existClient.totalCompras+=total; existClient.ultimoPedido=fecha; existClient.pedidos=(existClient.pedidos||1)+1; }
+  else { clients.push({nombre,telefono,email,ciudad,estado,ultimoPedido:fecha,totalCompras:total,pedidos:1}); }
+  showTicket(order);
+  cart=[];
+  updateCartCount();
+  ['fNombre','fTelefono','fCalle','fColonia','fCiudad','fCP','fEmail','fRef'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fEstado').value='';
+  renderHistorial();
+  renderClientes();
+}
+
+function showTicket(o){
+  const body = document.getElementById('ticketBody');
+  body.innerHTML = `
+    <div class="ticket-section">
+      <h4>Folio de Compra</h4>
+      <div class="ticket-row"><span>${o.folio}</span><span>${o.fecha} • ${o.hora}</span></div>
+    </div>
+    <div class="ticket-section">
+      <h4>Datos del Cliente</h4>
+      <div class="ticket-row"><span>Nombre</span><span>${o.nombre}</span></div>
+      <div class="ticket-row"><span>Teléfono</span><span>${o.telefono}</span></div>
+      ${o.email?`<div class="ticket-row"><span>Email</span><span>${o.email}</span></div>`:''}
+    </div>
+    <div class="ticket-section">
+      <h4>Dirección de Entrega</h4>
+      <div class="ticket-row"><span></span><span style="text-align:right">${o.calle}, Col. ${o.colonia}, ${o.ciudad}, ${o.estado} C.P. ${o.cp}${o.ref?'<br><em>Ref: '+o.ref+'</em>':''}</span></div>
+    </div>
+    <div class="ticket-section">
+      <h4>Productos</h4>
+      ${o.cart.map(x=>`<div class="ticket-row"><span>${x.name} ${x.shade} ×${x.qty}</span><span>$${(x.price*x.qty).toFixed(2)}</span></div>`).join('')}
+    </div>
+    <div class="ticket-row"><span>Subtotal</span><span>$${o.sub.toFixed(2)}</span></div>
+    <div class="ticket-row"><span>Envío a domicilio</span><span>$30.00</span></div>
+    <div class="ticket-total"><span>TOTAL: $${o.total.toFixed(2)} MXN</span></div>
+  `;
+  document.getElementById('ticketModal').classList.add('show');
+  launchConfetti();
+}
+function closeTicket(){
+  document.getElementById('ticketModal').classList.remove('show');
+  document.getElementById('confettiContainer').innerHTML='';
+  showSection('tienda');
+}
+function launchConfetti(){
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML='';
+  const colors=['#E396AE','#BA7B8F','#8C5D6C','#BA961E','#fff','#f5c6d8','#694550'];
+  for(let i=0;i<90;i++){
+    const el = document.createElement('div');
+    el.className='confetti-piece';
+    const isCircle = Math.random()>0.5;
+    el.style.cssText=`
+      left:${Math.random()*100}%;
+      top:-20px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      ${isCircle?'border-radius:50%;':'transform:rotate('+Math.random()*90+'deg)'}
+      animation-duration:${1.5+Math.random()*2.5}s;
+      animation-delay:${Math.random()*1.2}s;
+      width:${6+Math.random()*10}px;
+      height:${6+Math.random()*10}px;
+    `;
+    container.appendChild(el);
+  }
+  setTimeout(()=>container.innerHTML='', 5000);
+}
+
+// ===== RESEÑAS =====
+function setStars(n){
+  selectedStars=n;
+  document.querySelectorAll('#starSelector span').forEach((s,i)=>s.classList.toggle('active',i<n));
+}
+function submitReview(){
+  const pid = document.getElementById('reviewProduct').value;
+  const name = document.getElementById('reviewName').value.trim();
+  const comment = document.getElementById('reviewText').value.trim();
+  if(!pid||!name||!comment||!selectedStars){ showToast('Completa todos los campos de la reseña'); return; }
+  reviews.push({productId:pid, name, comment, stars:selectedStars, date:new Date().toLocaleDateString('es-MX')});
+  document.getElementById('reviewName').value='';
+  document.getElementById('reviewText').value='';
+  document.getElementById('reviewProduct').value='';
+  setStars(0);
+  renderStore();
+  renderAllReviews();
+  showToast('✓ Reseña publicada');
+}
+function renderAllReviews(){
+  const div = document.getElementById('allReviews');
+  if(!reviews.length){ div.innerHTML='<p style="color:#BA7B8F;font-size:0.85rem">Sé la primera en escribir una reseña 💝</p>'; return; }
+  div.innerHTML = reviews.slice().reverse().map(r=>{
+    const p = catalog.find(x=>x.id===r.productId);
+    return `<div class="review-card">
+      <div class="product-tag">${p?catEmoji[p.cat]+' '+p.name+' — '+p.shade:'Producto'}</div>
+      <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="comment">"${r.comment}"</div>
+      <div class="author">— ${r.name} · ${r.date}</div>
+    </div>`;
+  }).join('');
+}
+
+// ===== HISTORIAL =====
+function renderHistorial(){
+  const body = document.getElementById('historyBody');
+  if(!orders.length){ body.innerHTML='<tr><td colspan="9" style="text-align:center;padding:2rem;color:#BA7B8F;font-size:0.82rem">Sin ventas registradas.</td></tr>'; return; }
+  body.innerHTML = orders.slice().reverse().map(o=>`<tr>
+    <td><strong>${o.folio}</strong></td>
+    <td>${o.fecha}<br><span style="font-size:0.7rem;color:#BA7B8F">${o.hora}</span></td>
+    <td>${o.nombre}<br><span style="font-size:0.7rem;color:#BA7B8F">${o.telefono}</span></td>
+    <td style="font-size:0.75rem">${o.calle}, ${o.colonia}<br>${o.ciudad}, ${o.estado} ${o.cp}</td>
+    <td style="font-size:0.75rem">${o.cart.map(x=>x.name+' '+x.shade+' ×'+x.qty).join('<br>')}</td>
+    <td>$${o.sub.toFixed(2)}</td>
+    <td>$30.00</td>
+    <td><strong>$${o.total.toFixed(2)}</strong></td>
+    <td><span class="badge-paid">Pagado</span></td>
+  </tr>`).join('');
+}
+
+// ===== CLIENTES =====
+function renderClientes(){
+  const body = document.getElementById('clientsBody');
+  if(!clients.length){ body.innerHTML='<tr><td colspan="8" style="text-align:center;padding:2rem;color:#BA7B8F;font-size:0.82rem">Sin registros aún.</td></tr>'; return; }
+  body.innerHTML = clients.map((c,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><strong>${c.nombre}</strong></td>
+    <td>${c.telefono}</td>
+    <td>${c.email||'—'}</td>
+    <td>${c.ciudad}</td>
+    <td>${c.estado}</td>
+    <td>${c.ultimoPedido}</td>
+    <td><strong>$${c.totalCompras.toFixed(2)}</strong> <span style="font-size:0.7rem;color:#BA7B8F">(${c.pedidos} pedido${c.pedidos>1?'s':''})</span></td>
+  </tr>`).join('');
+}
+
+// ===== NAV =====
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const tabs = ['tienda','carrito','checkout','resenas','clientes','historial'];
+  const idx = tabs.indexOf(id);
+  if(idx>=0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if(id==='carrito') renderCart();
+  if(id==='resenas') renderAllReviews();
+  window.scrollTo(0,0);
+}
+
+// ===== TOAST =====
+let toastT;
+function showToast(msg){
+  let t = document.getElementById('toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id='toast';
+    t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#402A31;color:#fff;padding:0.7rem 1.5rem;border-radius:4px;font-family:Josefin Sans,sans-serif;font-size:0.75rem;letter-spacing:1px;z-index:9999;opacity:0;transition:opacity 0.3s';
+    document.body.appendChild(t);
+  }
+  t.textContent=msg;
+  t.style.opacity='1';
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>t.style.opacity='0', 2500);
+}
+
+// ===== INIT =====
+renderStore();
+renderAllReviews();
+</script>
+</body>
+</html>
